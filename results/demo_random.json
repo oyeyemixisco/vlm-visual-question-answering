@@ -1,0 +1,21 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct",
+  "adapter": null,
+  "enhance": "none",
+  "dry_run": true,
+  "n_questions": 32,
+  "accuracy": 0.25,
+  "ci95": [
+    0.1325,
+    0.4211
+  ],
+  "questions": "data/demo/test.jsonl",
+  "chance": 0.25,
+  "invalid_rate": 0.0,
+  "per_class_accuracy": {
+    "crab": 0.0,
+    "fish": 0.5,
+    "jellyfish": 0.125,
+    "starfish": 0.375
+  }
+}

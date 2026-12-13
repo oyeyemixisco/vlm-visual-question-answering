@@ -1,0 +1,86 @@
+[
+  {
+    "model": "random",
+    "dry_run": true,
+    "enhance": "none",
+    "n_questions": 8,
+    "accuracy": 0.625,
+    "invalid_rate": 0.0,
+    "chance": 0.25,
+    "per_class_accuracy": {
+      "crab": 0.5,
+      "fish": 0.5,
+      "jellyfish": 1.0,
+      "starfish": 0.5
+    },
+    "per_class_count": {
+      "crab": 2,
+      "fish": 2,
+      "jellyfish": 2,
+      "starfish": 2
+    }
+  },
+  {
+    "model": "random",
+    "dry_run": true,
+    "enhance": "gray_world",
+    "n_questions": 8,
+    "accuracy": 0.625,
+    "invalid_rate": 0.0,
+    "chance": 0.25,
+    "per_class_accuracy": {
+      "crab": 0.5,
+      "fish": 0.5,
+      "jellyfish": 1.0,
+      "starfish": 0.5
+    },
+    "per_class_count": {
+      "crab": 2,
+      "fish": 2,
+      "jellyfish": 2,
+      "starfish": 2
+    }
+  },
+  {
+    "model": "random",
+    "dry_run": true,
+    "enhance": "clahe",
+    "n_questions": 8,
+    "accuracy": 0.625,
+    "invalid_rate": 0.0,
+    "chance": 0.25,
+    "per_class_accuracy": {
+      "crab": 0.5,
+      "fish": 0.5,
+      "jellyfish": 1.0,
+      "starfish": 0.5
+    },
+    "per_class_count": {
+      "crab": 2,
+      "fish": 2,
+      "jellyfish": 2,
+      "starfish": 2
+    }
+  },
+  {
+    "model": "random",
+    "dry_run": true,
+    "enhance": "both",
+    "n_questions": 8,
+    "accuracy": 0.625,
+    "invalid_rate": 0.0,
+    "chance": 0.25,
+    "per_class_accuracy": {
+      "crab": 0.5,
+      "fish": 0.5,
+      "jellyfish": 1.0,
+      "starfish": 0.5
+    },
+    "per_class_count": {
+      "crab": 2,
+      "fish": 2,
+      "jellyfish": 2,
+      "starfish": 2
+    }
+  }
+]

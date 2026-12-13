@@ -1,0 +1,4 @@
+pillow>=10,<13
+numpy>=1.26,<3
+opencv-python-headless>=4.8,<5
+matplotlib>=3.7,<4

@@ -1,0 +1,14 @@
+data/raw/
+data/*.jsonl
+outputs/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+data/demo/
+.venv/
+.env
+.DS_Store
+._*
+.pytest_cache/
+*.safetensors
+*.pt
