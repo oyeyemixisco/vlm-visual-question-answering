@@ -2,6 +2,9 @@
 
 This project explores zero-shot visual question answering (VQA) with Qwen3-VL-2B-Instruct. Underwater photographs are used as a case study to investigate how image preprocessing affects object recognition and scene descriptions in challenging visual conditions.
 
+<img width="3584" height="2680" alt="Screenshot 2026-12-13 at 23 27 47" src="https://github.com/user-attachments/assets/53e4df79-6903-42c2-b0be-1859febb24e2" />
+
+
 ## Method
 
 - Generate answers from images and natural-language questions using a pretrained vision-language model.
