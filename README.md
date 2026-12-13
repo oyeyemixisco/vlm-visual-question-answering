@@ -1,75 +1,69 @@
-# Underwater Visual Question Answering with Qwen3-VL
+# Vision-Language Models for Visual Question Answering and Scene Understanding
 
-This project explores zero-shot visual question answering on underwater images. It compares Qwen3-VL responses on original images and images enhanced using Gray World colour correction and CLAHE. No fine-tuning is required.
+This project explores zero-shot visual question answering (VQA) with Qwen3-VL-2B-Instruct. Underwater photographs are used as a case study to investigate how image preprocessing affects object recognition and scene descriptions in challenging visual conditions.
+
+## Method
+
+- Generate answers from images and natural-language questions using a pretrained vision-language model.
+- Compare original images with Gray World colour correction, CLAHE (contrast enhancement), and their combination.
+- Evaluate multiple-choice recognition using labelled images and compare accuracy across preprocessing methods.
+
+No model fine-tuning is performed.
+
+## Dataset
+
+A small subset of [DeepScan](https://huggingface.co/datasets/fish-gang/deepscan-dataset) is used for quantitative evaluation. Multiple-choice questions are generated from image-level class labels. Additional underwater photographs are used for qualitative scene understanding examples.
 
 ## Setup
 
-Python 3.11 is recommended. Create a fresh environment to avoid conflicts with other ML projects.
+Python 3.11 is recommended. A CUDA-enabled environment such as Google Colab is useful for model inference.
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
 python -m pip install -r requirements.txt pytest
 streamlit run app.py
 ```
 
-The first inference downloads Qwen3-VL-2B-Instruct. CUDA, Apple Silicon MPS and CPU are selected automatically. CPU inference may be slow; several GB of storage and substantial RAM are needed. Image enhancement does not need the model.
+Model weights are downloaded on the first inference. The dashboard supports image upload, question answering, image enhancement and experimental result visualisation.
 
-## Dashboard
+## Evaluation
 
-- **Visual Question Answering:** upload a photograph, ask a question and compare answers on original and enhanced images.
-- **Image Enhancement:** view and export Gray World, CLAHE and combined preprocessing.
-- **Experimental Results:** evaluate a question manifest and view accuracy, per-class results and visual examples.
-
-## Dataset and evaluation
-
-Use labelled underwater photographs, e.g. [DeepScan](https://huggingface.co/datasets/fish-gang/deepscan-dataset). Check the dataset licence and group related video frames to avoid leakage. Put images in `data/raw/<class_name>/`. For the example below, use at least four classes and 40 unique images total. Adjust the split sizes to suit your data. The train split is simply reserved and is not used to fit Qwen.
+Place labelled images in `data/raw/<class_name>/`. For a subset of 40 unique images across four classes, run:
 
 ```bash
 python make_questions.py --n_train 8 --n_test 32 --seed 42
-python compare.py --limit 4 --modes none both
-python compare.py
+python compare.py --modes none gray_world clahe both
 ```
 
-Questions are generated from image-level labels, so this measures multiple-choice recognition rather than general VQA. You can also create your own JSONL manifest with `image`, `question`, `options` (2–8 choices), `answer` (letter A–H) and `label`. Run the same questions on each enhancement method. Invalid answers count as incorrect.
+The eight reserved images are not used to train the model. Metrics and predictions are saved in `results/comparison/` and figures in `results/figures/`.
 
-Single image (optional CLI):
+[Evaluation metrics](results/comparison/metrics.json) | [Predictions](results/comparison/predictions.csv)
 
-```bash
-python predict.py image.jpg "What organisms are visible?"
-```
-
-## Results
-
-The dashboard saves image/answer comparisons and evaluation figures in `results/figures/`. Full metrics and predictions are in `results/comparison/metrics.json` and `results/comparison/predictions.csv`. Real model results are not bundled because model inference has not been executed during development.
-
-The offline demo uses synthetic drawings and a random-answer control to verify the pipeline:
-
-```bash
-python -m pip install -r requirements-demo.txt pytest
-python demo.py
-python compare.py --questions data/demo/test.jsonl --dry-run --limit 8
-python -m pytest -q
-```
-
-![Synthetic demonstration, not Qwen inference](results/figures/demo/evaluation_example.png)
-
-![Random baseline, not Qwen accuracy](results/figures/demo/accuracy_comparison.png)
-
-After running real inference, add these images to the README (only if you have permission to publish the input photos):
-
-```markdown
-![VQA comparison](results/figures/vqa_comparison.png)
-![Enhancement comparison](results/figures/enhancement.png)
 ![Accuracy comparison](results/figures/accuracy_comparison.png)
-![Accuracy by class](results/figures/per_class_accuracy.png)
-```
 
-Repeated runs overwrite these filenames. Keep separate copies if comparing different datasets. Do not commit raw datasets, model weights, secrets or photos you cannot redistribute.
+## Qualitative results
+
+### Example 1: Underwater scene
+
+![Underwater scene comparison](results/figures/scene_comparison.png)
+
+The model described the surrounding reef-like structures but also named organisms that could not be confidently identified from the photograph. This illustrates the risk of visual hallucination.
+
+### Example 2: Marine animal recognition
+
+![Seal recognition comparison](results/figures/seal_comparison.png)
+
+The original image produced a sea lion identification, while Gray World preprocessing led to a more plausible seal identification. The exact species remains unverified. The enhanced image also shows excessive red colour correction.
 
 ## Limitations
 
-Image enhancement can change colours and may not improve recognition. Generated answers can be incorrect. Exact duplicate removal does not eliminate correlated images. Real Qwen inference and the Streamlit browser interface still require local testing. The synthetic random baseline is not a model performance result.
+Image enhancement can change model responses without necessarily improving recognition accuracy. The quantitative experiment measures multiple-choice recognition, not general open-ended VQA accuracy. A larger annotated dataset and more controlled evaluation would help assess these effects.
+
+## Tests
+
+```bash
+python -m pip install -r requirements-demo.txt pytest
+python -m pytest -q
+```
 
 ## References
 
