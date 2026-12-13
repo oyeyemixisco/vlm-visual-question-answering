@@ -41,21 +41,20 @@ The eight reserved images are not used to train the model. Metrics and predictio
 
 [Evaluation metrics](results/comparison/metrics.json) | [Predictions](results/comparison/predictions.csv)
 
-![Accuracy comparison](results/figures/accuracy_comparison.png)
+![Accuracy comparison] <img width="1120" height="560" alt="accuracy_comparison" src="https://github.com/user-attachments/assets/5ef37b4f-b1b3-4f7f-9058-10556acc7640" />
+
 
 ## Qualitative results
 
 ### Example 1: Underwater scene
 
-![Underwater scene comparison](results/figures/scene_comparison.png)
+<img width="1154" height="831" alt="image" src="https://github.com/user-attachments/assets/e7216dc4-4e2e-4a67-a0c2-08ba4a5e6cd3" />
 
-The model described the surrounding reef-like structures but also named organisms that could not be confidently identified from the photograph. This illustrates the risk of visual hallucination.
 
 ### Example 2: Marine animal recognition
 
-![Seal recognition comparison](results/figures/seal_comparison.png)
+<img width="1136" height="743" alt="image" src="https://github.com/user-attachments/assets/97ad0d1a-eafe-4dad-9986-4b74507ec391" />
 
-The original image produced a sea lion identification, while Gray World preprocessing led to a more plausible seal identification. The exact species remains unverified. The enhanced image also shows excessive red colour correction.
 
 ## Limitations
 
@@ -73,4 +72,3 @@ python -m pytest -q
 - [Qwen3-VL-2B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct)
 - [DeepScan dataset](https://huggingface.co/datasets/fish-gang/deepscan-dataset)
 
-AI-assisted starter code and revisions were used during development.
